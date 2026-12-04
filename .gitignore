@@ -1,10 +1,11 @@
 .DS_Store
-backend/.env
-backend/venv/
-backend/__pycache__/
-backend/**/*.py[cod]
+.env
+venv/
+__pycache__/
+*.py[cod]
 *.sql
 *.sql.gz
+backend/
 frontend/node_modules/
 frontend/dist/
 ``

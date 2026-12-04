@@ -17,7 +17,7 @@ def create_app():
     secret_key = os.getenv("FLASK_SECRET_KEY")
     if not secret_key:
         raise RuntimeError(
-            "Set FLASK_SECRET_KEY in backend/.env before starting the API."
+            "Set FLASK_SECRET_KEY in .env before starting the API."
         )
 
     app = Flask(__name__)
