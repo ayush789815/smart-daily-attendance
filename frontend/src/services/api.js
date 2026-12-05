@@ -7,8 +7,7 @@ function normalizeApiBaseUrl(value) {
 const API_BASE_URL =
   normalizeApiBaseUrl(window.__APP_CONFIG__?.apiBaseUrl) ||
   normalizeApiBaseUrl(import.meta.env.VITE_API_BASE_URL) ||
-  (import.meta.env.DEV ? 'http://localhost:5001/api' : '')
-
+  (import.meta.env.DEV ? 'https://smart-daily-attendance-production.up.railway.app/api' : '')
 function apiUrl(path) {
   if (!API_BASE_URL) {
     throw new Error('API URL is not configured. Set API_BASE_URL to the backend URL ending in /api.')
