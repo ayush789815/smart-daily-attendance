@@ -4,7 +4,7 @@ from unittest.mock import patch
 
 os.environ.setdefault("FLASK_SECRET_KEY", "test-only-signing-key")
 
-from app import app
+from app import app, create_app
 from werkzeug.security import generate_password_hash
 
 
@@ -26,6 +26,24 @@ class AttendanceApiTests(unittest.TestCase):
 
     def csrf_token(self):
         return self.client.get("/api/auth/csrf").get_json()["csrf_token"]
+
+    @patch.dict(
+        os.environ,
+        {
+            "FLASK_SECRET_KEY": "test-only-signing-key",
+            "SESSION_COOKIE_SECURE": "true",
+            "SESSION_COOKIE_SAMESITE": "None",
+        },
+    )
+    def test_cross_site_session_cookie_settings_are_configurable(self):
+        test_app = create_app()
+        self.assertTrue(test_app.config["SESSION_COOKIE_SECURE"])
+        self.assertEqual(test_app.config["SESSION_COOKIE_SAMESITE"], "None")
+
+        response = test_app.test_client().get("/api/auth/csrf")
+        cookie = response.headers["Set-Cookie"]
+        self.assertIn("SameSite=None", cookie)
+        self.assertIn("Secure", cookie)
 
     def test_health_route_does_not_require_database(self):
         response = self.client.get("/")
