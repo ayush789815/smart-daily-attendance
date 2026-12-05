@@ -38,8 +38,13 @@ Replace `MySQL` with the exact database service name if it differs. Also set:
 FLASK_SECRET_KEY=<generate a unique random secret>
 FLASK_DEBUG=false
 SESSION_COOKIE_SECURE=true
+SESSION_COOKIE_SAMESITE=None
 FRONTEND_ORIGINS=https://<your-frontend-domain>
 ```
+
+`SESSION_COOKIE_SAMESITE=None` and `SESSION_COOKIE_SECURE=true` are required
+when the frontend and API use different Railway domains so browsers send the
+session cookie with credentialed API requests.
 
 Generate the secret locally with:
 
