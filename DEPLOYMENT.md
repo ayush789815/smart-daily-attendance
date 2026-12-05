@@ -95,6 +95,11 @@ with `/api` appended, for example:
 API_BASE_URL=https://<your-backend-domain>/api
 ```
 
+Use the backend service's public HTTPS domain, not the MySQL hostname or a
+Railway variable placeholder such as `${API_BASE_URL}`. The frontend ignores
+unresolved placeholders and reports a configuration error instead of sending
+requests to a malformed URL.
+
 The frontend reads this variable when its container starts, so it does not
 require a rebuild when the backend domain changes. Confirm that
 `FRONTEND_ORIGINS` is the frontend's exact HTTPS origin (without a trailing

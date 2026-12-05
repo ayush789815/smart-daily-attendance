@@ -1,12 +1,26 @@
+function normalizeApiBaseUrl(value) {
+  if (typeof value !== 'string') return ''
+  const url = value.trim()
+  return url && !url.includes('${') ? url.replace(/\/+$/, '') : ''
+}
+
 const API_BASE_URL =
-  window.__APP_CONFIG__?.apiBaseUrl ||
-  import.meta.env.VITE_API_BASE_URL ||
-  'http://localhost:5001/api'
+  normalizeApiBaseUrl(window.__APP_CONFIG__?.apiBaseUrl) ||
+  normalizeApiBaseUrl(import.meta.env.VITE_API_BASE_URL) ||
+  (import.meta.env.DEV ? 'http://localhost:5001/api' : '')
+
+function apiUrl(path) {
+  if (!API_BASE_URL) {
+    throw new Error('API URL is not configured. Set API_BASE_URL to the backend URL ending in /api.')
+  }
+  return `${API_BASE_URL}${path}`
+}
 
 async function getCsrfToken() {
   let response
+  const url = apiUrl('/auth/csrf')
   try {
-    response = await fetch(`${API_BASE_URL}/auth/csrf`, {
+    response = await fetch(url, {
       credentials: 'include',
     })
   } catch {
@@ -31,8 +45,9 @@ async function request(path, options = {}) {
   }
 
   let response
+  const url = apiUrl(path)
   try {
-    response = await fetch(`${API_BASE_URL}${path}`, {
+    response = await fetch(url, {
       ...options,
       method,
       headers,
